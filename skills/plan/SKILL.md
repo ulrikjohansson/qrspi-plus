@@ -282,11 +282,11 @@ The artifact directory contains a `.qrspi/` subdirectory managed by hooks (not b
 - The PostToolUse hook syncs `state.json` automatically whenever artifact frontmatter changes (e.g., when `status: approved` is written)
 - Skills do NOT need to update `state.json` when artifacts are approved — the hook handles this
 
-**Exception — `phase_start_commit`:** The Plan skill writes `phase_start_commit` directly to `state.json` when `plan.md` is approved. This records the current HEAD hash as the diff boundary for post-integration reviews. The Plan skill is the only skill that writes to state directly; all other state updates are hook-driven.
+**Exception — `phase_start_commit`:** The Plan skill writes `phase_start_commit` directly to `state.json` when `plan.md` is approved. This records the current HEAD hash as the diff boundary for post-integration reviews. The Plan skill is the only skill that writes to state directly; all other state updates are hook-driven. **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 
 ### Terminal State
 
-Commit the approved `plan.md`, all `tasks/task-NN.md` files, and `reviews/plan-review.md` to git.
+Commit the approved `plan.md`, all `tasks/task-NN.md` files, and `reviews/plan-review.md` to git. **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 
 **REQUIRED:** Invoke the next skill in the `config.md` route after `plan`.
 

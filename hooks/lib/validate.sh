@@ -62,6 +62,24 @@ validate_state_schema() {
     json=$(echo "$json" | jq -c '.active_task = null')
   fi
 
+  # Check for vcs_mode (defaults to "git" — keeps upstream behavior)
+  local has_vcs_mode
+  has_vcs_mode=$(echo "$json" | jq 'has("vcs_mode")' 2>/dev/null || echo "false")
+  if [[ "$has_vcs_mode" == "false" ]]; then
+    needs_repair=true
+    repair_msgs+=("Repaired: added vcs_mode")
+    json=$(echo "$json" | jq -c '.vcs_mode = "git"')
+  fi
+
+  # Check for remote_host (defaults to "other")
+  local has_remote_host
+  has_remote_host=$(echo "$json" | jq 'has("remote_host")' 2>/dev/null || echo "false")
+  if [[ "$has_remote_host" == "false" ]]; then
+    needs_repair=true
+    repair_msgs+=("Repaired: added remote_host")
+    json=$(echo "$json" | jq -c '.remote_host = "other"')
+  fi
+
   # Check for artifacts map
   local has_artifacts
   has_artifacts=$(echo "$json" | jq 'has("artifacts")' 2>/dev/null || echo "false")

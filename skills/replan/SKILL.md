@@ -114,7 +114,7 @@ User reviews proposed changes and severity classifications. User can override an
 
 If all changes are minor: Update `tasks/*.md` and `plan.md` in place, reset status to `status: replan-draft`, present diffs for re-approval.
 
-On re-approval: set status back to `status: approved`, commit.
+On re-approval: set status back to `status: approved`, commit. **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 
 On rejection: write feedback to `feedback/replan-minor-phase-NN-round-MM.md` (note: `minor` prefix distinguishes from major loop-back feedback files), revise proposals.
 

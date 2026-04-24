@@ -77,6 +77,8 @@ flowchart TD
 
 ## Branch Model
 
+**If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
+
 1. **Feature branch:** Created from the current branch (typically `main`) at the start of the first phase: `qrspi/{slug}` (e.g., `qrspi/user-auth`). For subsequent phases, the feature branch already exists.
 2. **Task branches:** Each worktree forks from the feature branch: `qrspi/{slug}/task-NN` (e.g., `qrspi/user-auth/task-01`).
 3. **Merge target:** Integrate merges task branches into the feature branch.
@@ -89,7 +91,7 @@ flowchart TD
 3. Analyze dependencies between tasks for parallelization opportunities
 4. Determine execution mode (sequential/parallel/hybrid)
 5. Present parallelization plan to user for approval
-6. Create worktrees from the feature branch (verify `.worktrees/` in `.gitignore`)
+6. Create worktrees from the feature branch (verify `.worktrees/` in `.gitignore`). **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 7. Run baseline tests in each worktree. If tests fail, present failure summary with 3 options:
    - **(a) Auto-fix (recommended):** Inject baseline fix task (`task-00`) with all others depending on it. `task-00` uses `task: 0` in frontmatter. Dispatched through Implement like any other task.
    - **(b) Proceed anyway:** Log failures to `reviews/baseline-failures.md`.

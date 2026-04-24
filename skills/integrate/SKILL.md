@@ -84,7 +84,7 @@ flowchart TD
 
 ## Process Steps
 
-1. **Merge worktree branches** into the feature branch using `parallelization.md` branch map. **STOP if merge conflicts** — present conflicts to user with file-level details. Do not attempt auto-resolution.
+1. **Merge worktree branches** into the feature branch using `parallelization.md` branch map. **STOP if merge conflicts** — present conflicts to user with file-level details. Do not attempt auto-resolution. **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 2. **Integration reviews** — follows **Review Pattern 2 (Outer Loop)**. Run both reviewers (integration-reviewer + security-integration-reviewer) in parallel, then present to user regardless of outcome.
    - **Clean:** User chooses: re-run reviews (confidence check), continue to CI gate, or stop.
    - **Issues found:** Converge on unchanged code (up to 3 rounds to build complete issue list), then present converged list. User chooses: dispatch fix tasks, re-run reviews, accept and continue, or stop.
@@ -96,7 +96,7 @@ flowchart TD
 
 ## CI Pipeline Gate (Sub-Gate Within Integrate)
 
-1. Push branch, trigger CI (GitHub Actions or equivalent)
+1. Push branch, trigger CI (GitHub Actions or equivalent). **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 2. Wait for results: tests, linting, security scanning, build
 3. If failures: present to user. User chooses: dispatch fix tasks, accept, or stop.
 4. Write fix tasks to `fixes/ci-round-NN/`. Fix tasks include the **specific CI check/test that must pass** in the task spec. The implementer fixes the issue AND verifies the CI check passes locally before returning. Reviewers also verify it passes.

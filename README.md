@@ -4,6 +4,10 @@
 
 qrspi-plus is a Claude Code plugin that implements QRSPI — a methodology for agentic software development where every phase produces a reviewable artifact, gets human approval, and runs in isolated context. Based on Human Layer's QRSPI framework, extended with worktree parallelization, tiered code reviews, integration verification, acceptance testing, and between-phase replanning.
 
+## jj (Jujutsu) support
+
+This fork adds a **jj mode** alongside the upstream git-backed workflow. On session start, the plugin checks whether the working copy is backed by `.jj/` (jj, typically colocated) or `.git/` and records `vcs_mode` plus a `remote_host` (`github` | `bitbucket` | `other`, from `git remote -v`) in `.qrspi/state.json`. Skills read those fields and switch to the jj equivalents listed in [`JJ-MODE.md`](JJ-MODE.md). In jj mode, `hooks/pre-tool-use` additionally blocks mutating `git …` commands (commit, push, merge, rebase, branch, checkout, etc.) with a pointer back to `JJ-MODE.md`; read-only git commands (`status`, `log`, `diff`, …) and the entire `gh` CLI stay allowed. Git mode is upstream-faithful — no behavior change when `.jj/` is absent.
+
 ---
 
 ## Pipeline Overview

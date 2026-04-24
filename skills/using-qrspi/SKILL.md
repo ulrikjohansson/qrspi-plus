@@ -191,7 +191,7 @@ status: approved
 
 **Writing `status: approved` is sufficient.** The PostToolUse hook detects the frontmatter change and updates `state.json` automatically. Skills do not need to perform any explicit state update after writing the approval marker.
 
-**Commit after approval.** Every approved artifact (and its review file) should be committed to git immediately after the approval marker is written. This preserves the approved state as a checkpoint the user can return to. Use a descriptive commit message like `docs(qrspi): approve {step} for {project-slug}`. Do not batch approvals across steps — commit each step's approval separately.
+**Commit after approval.** Every approved artifact (and its review file) should be committed to git immediately after the approval marker is written. This preserves the approved state as a checkpoint the user can return to. Use a descriptive commit message like `docs(qrspi): approve {step} for {project-slug}`. Do not batch approvals across steps — commit each step's approval separately. **If `state.vcs_mode == "jj"`, use the jj equivalent — see `JJ-MODE.md`.**
 
 ## Hook-Managed State (`.qrspi/`)
 

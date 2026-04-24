@@ -22,6 +22,7 @@ source "$PLUGIN_ROOT/hooks/lib/enforcement.sh"
 source "$PLUGIN_ROOT/hooks/lib/bash-detect.sh"
 source "$PLUGIN_ROOT/hooks/lib/worktree.sh"
 source "$PLUGIN_ROOT/hooks/lib/protected.sh"
+source "$PLUGIN_ROOT/hooks/lib/git-block.sh"
 
 # ── JSON escape helper ───────────────────────────────────────────────────────
 escape_for_json() {
@@ -132,6 +133,26 @@ if [[ $is_bash_tool -eq 0 ]]; then
       reason="Complete and approve ${missing_step} before writing ${artifact_basename}"
       block_with_reason "$reason"
     }
+  fi
+fi
+
+# ── jj-mode git-block (Bash tool only) ───────────────────────────────────────
+# When the user's repo is jj-backed, mutating `git …` commands would bypass
+# jj's change graph and desync the two front-ends. Block them early — before
+# any pipeline/task enforcement — so the error always points at JJ-MODE.md
+# rather than at allowlists.
+if [[ $is_bash_tool -eq 1 && -f ".qrspi/state.json" ]]; then
+  state_json_for_vcs=$(state_read 2>/dev/null) || state_json_for_vcs=""
+  if [[ -n "$state_json_for_vcs" ]]; then
+    vcs_mode=$(printf '%s' "$state_json_for_vcs" | jq -r '.vcs_mode // "git"' 2>/dev/null || echo "git")
+    if [[ "$vcs_mode" == "jj" ]]; then
+      bash_command_for_block=$(printf '%s' "$stdin_json" | jq -r '.tool_input.command // empty' 2>/dev/null || echo "")
+      if [[ -n "$bash_command_for_block" ]]; then
+        if ! block_reason=$(git_block_check "$vcs_mode" "$bash_command_for_block" 2>/dev/null); then
+          block_with_reason "$block_reason"
+        fi
+      fi
+    fi
   fi
 fi
 

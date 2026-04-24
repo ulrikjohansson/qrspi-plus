@@ -11,6 +11,26 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# ── VCS-mode + remote-host preflight ─────────────────────────────────────────
+# Detect whether the user's repo is jj-backed or git-backed, and which remote
+# host their default fetch URL points at. Write both into .qrspi/state.json so
+# skills and hooks can branch on the result.
+#
+# Only write when .qrspi/ already exists (i.e., a pipeline has been
+# initialized). If neither .jj/ nor .git/ is present, emit an informational
+# warning to stderr and continue — SessionStart is never the place to abort.
+source "${PLUGIN_ROOT}/hooks/lib/state.sh"
+
+vcs_mode=$(state_detect_vcs_mode "$PWD")
+if [[ "$vcs_mode" == "none" ]]; then
+  echo "session-start: WARNING: Neither .jj/ nor .git/ found in ${PWD}. Initialize with 'jj git init --colocate' (preferred) or 'git init' before running QRSPI skills." >&2
+else
+  remote_host=$(state_detect_remote_host "$PWD")
+  if [[ -d ".qrspi" ]]; then
+    state_set_vcs_fields "$vcs_mode" "$remote_host" || true
+  fi
+fi
+
 # Read using-qrspi skill content
 SKILL_PATH="${PLUGIN_ROOT}/skills/using-qrspi/SKILL.md"
 if [ ! -f "$SKILL_PATH" ]; then

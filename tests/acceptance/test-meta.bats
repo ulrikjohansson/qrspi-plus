@@ -6,8 +6,9 @@ bats_require_minimum_version 1.5.0
 # Criterion 8: "All existing pipeline functionality (Goals through Replan)
 #   continues to work after Phase 4 changes — validated by the 200 unit tests
 #   passing (baseline confirmed)."
-#   → Meta-test: confirm the unit test suite still has exactly 200 @test entries
-#     across exactly 12 .bats files.
+#   → Meta-test: confirm the unit test suite still has exactly 268 @test entries
+#     across exactly 13 .bats files. (Baseline grew by 64 when the jj-mode
+#     work added test-git-block.bats in the jj-migration branch.)
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -17,26 +18,26 @@ unit_test_dir() {
 
 # ── Criterion 8: Unit test suite baseline ────────────────────────────────────
 
-# AC8 — The unit test directory contains exactly 12 .bats files
-@test "[AC8] Unit test suite has exactly 12 .bats files (baseline)" {
+# AC8 — The unit test directory contains exactly 13 .bats files
+@test "[AC8] Unit test suite has exactly 13 .bats files (baseline)" {
   local dir
   dir="$(unit_test_dir)"
   local count
   count=$(find "$dir" -maxdepth 1 -name "*.bats" -type f | wc -l | tr -d ' ')
-  [ "$count" -eq 12 ]
+  [ "$count" -eq 13 ]
 }
 
-# AC8 — Across all 12 unit test files, there are exactly 204 @test definitions
-@test "[AC8] Unit test suite has exactly 204 @test definitions (baseline)" {
+# AC8 — Across all 13 unit test files, there are exactly 268 @test definitions
+@test "[AC8] Unit test suite has exactly 268 @test definitions (baseline)" {
   local dir
   dir="$(unit_test_dir)"
   local count
   count=$(grep -r "^@test" "$dir" --include="*.bats" | wc -l | tr -d ' ')
-  [ "$count" -eq 204 ]
+  [ "$count" -eq 268 ]
 }
 
 # AC8 — Every expected unit test file is present by name
-@test "[AC8] All 12 expected unit test files are present by name" {
+@test "[AC8] All 13 expected unit test files are present by name" {
   local dir
   dir="$(unit_test_dir)"
 
@@ -46,6 +47,7 @@ unit_test_dir() {
     "test-bash-detect.bats"
     "test-enforcement.bats"
     "test-frontmatter.bats"
+    "test-git-block.bats"
     "test-pipeline.bats"
     "test-pre-tool-use.bats"
     "test-setup-project-hooks.bats"
