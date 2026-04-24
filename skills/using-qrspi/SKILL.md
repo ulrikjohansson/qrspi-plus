@@ -1,6 +1,7 @@
 ---
 name: using-qrspi
 description: Use when starting any conversation — establishes the QRSPI pipeline for agentic software development, requiring structured progression through Goals, Questions, Research, Design, Structure, Plan, Worktree, Implement, Integrate, Test
+disable-model-invocation: true
 ---
 
 <SUBAGENT-STOP>
